@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17"
+    id("net.fabricmc.fabric-loom") version "1.17.21"
 }
 
 version = project.property("mod_version") as String

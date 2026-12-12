@@ -21,16 +21,6 @@ jobs:
         with:
           gradle-version: "9.6.0"
 
-      - name: Probe Fabric Maven versions
-        run: |
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml | grep -o '<version>[^<]*</version>' | grep '^<version>1\.1[6-9]'
-          echo "--- loom newest-looking"
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml | grep -o '<version>[^<]*</version>' | grep '^<version>1\.2'
-          echo "--- fabric-api 26.3"
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[^<]*+26\.3[^<]*</version>' | tail -4
-          echo "--- minecraft 26.3 dir"
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -3
-
       - name: Run logic self-test
         run: |
           javac -encoding UTF-8 -d out src/main/java/dev/modai/friend/logic/*.java src/test/java/dev/modai/friend/logic/LogicSelfTest.java
