@@ -11,7 +11,7 @@ public final class ChatCommandParser {
 
     public static final String NAME = "друг";
 
-    public enum Action { FOLLOW, STAY, FIGHT, MINE, CRAFT, FETCH, UNKNOWN }
+    public enum Action { SPAWN, FOLLOW, STAY, FIGHT, MINE, CRAFT, FETCH, UNKNOWN }
 
     public record Command(Action action, String argument) {}
 
@@ -36,6 +36,7 @@ public final class ChatCommandParser {
         String argument = parts.length > 1 ? parts[1].trim() : "";
 
         Action action = switch (verb) {
+            case "появись", "вызови" -> Action.SPAWN;
             case "следуй", "иди" -> Action.FOLLOW;
             case "стой", "жди" -> Action.STAY;
             case "атакуй", "сражайся", "бей" -> Action.FIGHT;

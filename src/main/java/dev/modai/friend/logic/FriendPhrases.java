@@ -13,18 +13,21 @@ import java.util.Random;
 public final class FriendPhrases {
 
     public enum Situation {
-        FOLLOW, FIGHT_START, LOW_HEALTH, MINING, CRAFTED, FETCHED, UNKNOWN_COMMAND, IDLE
+        FOLLOW, FIGHT_START, LOW_HEALTH, MINING, CRAFTED, FETCHED, UNKNOWN_COMMAND, NOT_YET, IDLE, SPAWNED, ALREADY_HERE
     }
 
-    private static final Map<Situation, List<String>> LINES = Map.of(
-            Situation.FOLLOW, List.of("Иду за тобой.", "Пошли, я рядом."),
-            Situation.FIGHT_START, List.of("Вот он! Атакую!", "Держись, я разберусь с ним."),
-            Situation.LOW_HEALTH, List.of("Мне нужна передышка!", "Здоровья мало, отхожу."),
-            Situation.MINING, List.of("Копаю %s.", "Сейчас добуду %s."),
-            Situation.CRAFTED, List.of("Скрафтил %s!", "Готово: %s."),
-            Situation.FETCHED, List.of("Принёс %s.", "Держи, это %s."),
-            Situation.UNKNOWN_COMMAND, List.of("Не понял, повтори.", "Такой команды я не знаю."),
-            Situation.IDLE, List.of("Я тут, если что.", "Жду тебя.")
+    private static final Map<Situation, List<String>> LINES = Map.ofEntries(
+            Map.entry(Situation.FOLLOW, List.of("Иду за тобой.", "Пошли, я рядом.")),
+            Map.entry(Situation.FIGHT_START, List.of("Вот он! Атакую!", "Держись, я разберусь с ним.")),
+            Map.entry(Situation.LOW_HEALTH, List.of("Мне нужна передышка!", "Здоровья мало, отхожу.")),
+            Map.entry(Situation.MINING, List.of("Копаю %s.", "Сейчас добуду %s.")),
+            Map.entry(Situation.CRAFTED, List.of("Скрафтил %s!", "Готово: %s.")),
+            Map.entry(Situation.FETCHED, List.of("Принёс %s.", "Держи, это %s.")),
+            Map.entry(Situation.UNKNOWN_COMMAND, List.of("Не понял, повтори.", "Такой команды я не знаю.")),
+            Map.entry(Situation.NOT_YET, List.of("Это я пока не умею.", "Этому меня ещё не научили.")),
+            Map.entry(Situation.IDLE, List.of("Я тут, если что.", "Жду тебя.")),
+            Map.entry(Situation.SPAWNED, List.of("Я здесь! Чем помочь?", "Привет, я рядом.")),
+            Map.entry(Situation.ALREADY_HERE, List.of("Я уже рядом с тобой."))
     );
 
     private final Random random;

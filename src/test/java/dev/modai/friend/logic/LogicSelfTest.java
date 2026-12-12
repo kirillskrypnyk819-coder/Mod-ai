@@ -20,6 +20,8 @@ public final class LogicSelfTest {
         checkCommand("друг, крафти деревянную кирку", Action.CRAFT, "деревянную кирку");
         checkCommand("друг принеси уголь", Action.FETCH, "уголь");
         checkCommand("друг, атакуй", Action.FIGHT, "");
+        checkCommand("друг, появись", Action.SPAWN, "");
+        checkCommand("друг вызови", Action.SPAWN, "");
         checkCommand("друг, стой", Action.STAY, "");
         checkCommand("друг, танцуй", Action.UNKNOWN, "танцуй");
         checkCommand("друг", Action.UNKNOWN, "");
