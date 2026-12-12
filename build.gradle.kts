@@ -27,3 +27,8 @@ tasks.processResources {
         expand("version" to project.version)
     }
 }
+
+// Логика проверяется отдельным шагом CI (LogicSelfTest), без JUnit.
+tasks.test {
+    enabled = false
+}
