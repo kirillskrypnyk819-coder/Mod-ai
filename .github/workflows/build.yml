@@ -21,6 +21,14 @@ jobs:
         with:
           gradle-version: "9.6.0"
 
+      - name: Probe Fabric Maven versions
+        run: |
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -15
+          echo "--- loader"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -5
+          echo "--- fabric-api"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -5
+
       - name: Run logic self-test
         run: |
           javac -encoding UTF-8 -d out src/main/java/dev/modai/friend/logic/*.java src/test/java/dev/modai/friend/logic/LogicSelfTest.java
