@@ -11,6 +11,9 @@
   "entrypoints": {
     "main": [
       "dev.modai.friend.FriendMod"
+    ],
+    "client": [
+      "dev.modai.friend.client.FriendClient"
     ]
   },
   "depends": {
