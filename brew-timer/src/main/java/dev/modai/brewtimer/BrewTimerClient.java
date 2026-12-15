@@ -116,6 +116,9 @@ public class BrewTimerClient implements ClientModInitializer {
     }
 
     private static void showActionBar(String text) {
-        Minecraft.getInstance().gui.sendOverlayMessage(Component.literal(text));
+        Minecraft client = Minecraft.getInstance();
+        if (client.player != null) {
+            client.player.sendOverlayMessage(Component.literal(text));
+        }
     }
 }
