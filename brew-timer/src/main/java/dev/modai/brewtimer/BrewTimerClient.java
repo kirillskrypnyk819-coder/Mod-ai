@@ -6,11 +6,13 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import dev.modai.brewtimer.logic.BrewSession;
 import dev.modai.brewtimer.logic.Recipes;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 /**
  * Клиентский таймер варки. Всё локально: пакеты на сервер не отправляются,
@@ -32,6 +34,8 @@ public class BrewTimerClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> onTick());
+        HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath("modai_brewtimer", "brew_panel"), new BrewHud());
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 LiteralArgumentBuilder.<FabricClientCommandSource>literal("brew")
@@ -54,6 +58,11 @@ public class BrewTimerClient implements ClientModInitializer {
                                     return 1;
                                 }))
         ));
+    }
+
+    /** Текущая сессия для HUD; null, если ничего не варится. */
+    static BrewSession session() {
+        return session;
     }
 
     private static void start(String name) {

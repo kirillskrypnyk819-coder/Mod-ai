@@ -50,6 +50,11 @@ public final class BrewSession {
         return steps;
     }
 
+    /** Индекс текущего шага (совпадает с числом закрытых шагов). */
+    public int index() {
+        return index;
+    }
+
     public boolean isDone() {
         return index >= steps.size();
     }
