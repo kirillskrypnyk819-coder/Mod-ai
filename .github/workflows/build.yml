@@ -31,9 +31,10 @@ jobs:
 
       - name: Probe HUD API
         run: |
-          for j in $(find /home/runner/.gradle -name 'fabric-*.jar' | grep -i -E 'hud|rendering'); do unzip -l "$j" | grep -i 'api/client/.*hud' | awk '{print $4}' | sed "s|^|$(basename $j): |"; done | head -30
+          R=$(find /home/runner/.gradle -name 'fabric-rendering-v1-*.jar' | head -1)
+          javap -cp "$R" net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements 2>&1 | head -40
           J=$(find /home/runner/.gradle -path '*fabric-loom/26.3/minecraft-client.jar' | head -1)
-          javap -cp "$J" net.minecraft.client.gui.GuiGraphics 2>/dev/null | grep -E 'drawString|fill\(' | head -6
+          javap -cp "$J" net.minecraft.client.gui.GuiGraphics 2>&1 | grep -E 'drawString|fill\(' | head -6
 
       - name: Brew timer self-test
         run: |
