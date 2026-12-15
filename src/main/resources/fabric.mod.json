@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "modai_friend",
+  "version": "${version}",
+  "name": "Mod-ai: Friend",
+  "description": "Друг-помощник: следует за игроком, сражается, добывает ресурсы и выполняет команды из чата.",
+  "authors": [
+    "kirillskrypnyk819-coder"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.modai.friend.FriendMod"
+    ],
+    "client": [
+      "dev.modai.friend.client.FriendClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
