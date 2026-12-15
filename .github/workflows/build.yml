@@ -29,6 +29,12 @@ jobs:
       - name: Build mod
         run: gradle build --no-daemon
 
+      - name: Probe HUD API
+        run: |
+          for j in $(find /home/runner/.gradle -name 'fabric-*.jar' | grep -i -E 'hud|rendering'); do unzip -l "$j" | grep -i 'api/client/.*hud' | awk '{print $4}' | sed "s|^|$(basename $j): |"; done | head -30
+          J=$(find /home/runner/.gradle -path '*fabric-loom/26.3/minecraft-client.jar' | head -1)
+          javap -cp "$J" net.minecraft.client.gui.GuiGraphics 2>/dev/null | grep -E 'drawString|fill\(' | head -6
+
       - name: Brew timer self-test
         run: |
           cd brew-timer
