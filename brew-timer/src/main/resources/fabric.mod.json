@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "modai_brewtimer",
+  "version": "${version}",
+  "name": "Mod-ai: Brew Timer",
+  "description": "Локальный таймер варки по чек-листу BreweryX. Виден только вам.",
+  "authors": [
+    "kirillskrypnyk819-coder"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.modai.brewtimer.BrewTimerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

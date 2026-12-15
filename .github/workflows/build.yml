@@ -29,6 +29,22 @@ jobs:
       - name: Build mod
         run: gradle build --no-daemon
 
+      - name: Brew timer self-test
+        run: |
+          cd brew-timer
+          javac -encoding UTF-8 -d out src/main/java/dev/modai/brewtimer/logic/*.java src/test/java/dev/modai/brewtimer/logic/LogicSelfTest.java
+          java -ea -cp out dev.modai.brewtimer.logic.LogicSelfTest
+
+      - name: Build brew timer
+        run: |
+          cd brew-timer
+          gradle build --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modai-brewtimer
+          path: brew-timer/build/libs/*.jar
+
       - uses: actions/upload-artifact@v4
         with:
           name: modai-friend
