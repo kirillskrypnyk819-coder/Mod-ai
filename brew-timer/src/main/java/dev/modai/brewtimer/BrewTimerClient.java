@@ -1,10 +1,12 @@
 package dev.modai.brewtimer;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import dev.modai.brewtimer.logic.BrewSession;
 import dev.modai.brewtimer.logic.Recipes;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
@@ -32,20 +34,21 @@ public class BrewTimerClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> onTick());
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-                ClientCommandManager.literal("brew")
-                        .then(ClientCommandManager.literal("list").executes(ctx -> {
+                LiteralArgumentBuilder.<FabricClientCommandSource>literal("brew")
+                        .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("list").executes(ctx -> {
                             list();
                             return 1;
                         }))
-                        .then(ClientCommandManager.literal("next").executes(ctx -> {
+                        .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("next").executes(ctx -> {
                             next();
                             return 1;
                         }))
-                        .then(ClientCommandManager.literal("stop").executes(ctx -> {
+                        .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("stop").executes(ctx -> {
                             stop();
                             return 1;
                         }))
-                        .then(ClientCommandManager.argument("recipe", StringArgumentType.greedyString())
+                        .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument(
+                                        "recipe", StringArgumentType.greedyString())
                                 .executes(ctx -> {
                                     start(StringArgumentType.getString(ctx, "recipe"));
                                     return 1;
@@ -108,14 +111,11 @@ public class BrewTimerClient implements ClientModInitializer {
     private static void say(String text) {
         Minecraft client = Minecraft.getInstance();
         if (client.player != null) {
-            client.player.displayClientMessage(Component.literal("[Варка] " + text), false);
+            client.player.sendSystemMessage(Component.literal("[Варка] " + text));
         }
     }
 
     private static void showActionBar(String text) {
-        Minecraft client = Minecraft.getInstance();
-        if (client.player != null) {
-            client.player.displayClientMessage(Component.literal(text), true);
-        }
+        Minecraft.getInstance().gui.sendOverlayMessage(Component.literal(text));
     }
 }

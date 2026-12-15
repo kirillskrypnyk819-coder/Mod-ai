@@ -29,16 +29,6 @@ jobs:
       - name: Build mod
         run: gradle build --no-daemon
 
-      - name: Probe client API
-        run: |
-          find /home/runner/.gradle -name 'fabric-command-api-v2*.jar' | head -1 | xargs -I{} unzip -l {} | grep -i 'ClientCommand' | head -10
-          find /home/runner/.gradle -name 'fabric-client-*.jar' -o -name 'fabric-lifecycle-events*.jar' | head -3
-          find /home/runner/.gradle -name 'fabric-command-api-v2*.jar' | head -1 | xargs -I{} unzip -l {} | grep -i 'command/v2' | head -10
-          J=$(find /home/runner/.gradle -path '*fabric-loom/26.3/minecraft-client.jar' | head -1)
-          javap -cp "$J" net.minecraft.client.player.LocalPlayer 2>/dev/null | grep -i message | head -10
-          javap -cp "$J" net.minecraft.client.gui.Gui 2>/dev/null | grep -iE 'overlay|getChat' | head -10
-          javap -cp "$J" net.minecraft.client.gui.components.ChatComponent 2>/dev/null | grep -i system | head -5
-
       - name: Brew timer self-test
         run: |
           cd brew-timer
